@@ -130,9 +130,10 @@ details.tech{margin-top:8px}details.tech summary{cursor:pointer;color:#9cc4f2;fo
 .stats .sb{background:#0f1214;border:1px dashed #3a4248;border-radius:10px;padding:8px;text-align:center;color:inherit}.stats .sb b{display:block;font:700 22px/1.1 var(--hd)}.stats .sb small{font-size:12px;color:#9cc4f2}
 .cal{margin:2px 0 8px 35px;padding:8px 10px;border-radius:10px;font-size:14px;line-height:1.35;background:#121518;border:1px solid var(--line)}
 .cal.ok{background:#11301f;color:#a6e7bf;border-color:#25553a}.cal.x{background:#3a1513;color:#ffc2bd;border-color:#5a2420}.cal.b{background:#101a26;color:#cfe0f5;border-color:#24426a}.cal.w{background:#36290f;color:#f6d79b;border-color:#5f4718}
-.cal.q{background:#101a26;border-color:#2f5f97;color:#e6e8ea}.calb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:6px}.calb button{min-height:44px;border-radius:9px;background:#0f1214;border:1px solid #2f5f97;font:700 18px/1 var(--hd)}
+.cal.q{background:#101a26;border-color:#2f5f97;color:#e6e8ea}.calb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:6px}.calb button{min-height:44px;font-size:16px!important;border-radius:9px;background:#0f1214;border:1px solid #2f5f97;font:700 18px/1 var(--hd)}
 .calx{color:inherit;opacity:.7;text-decoration:underline;font-size:13px;margin-left:4px}
 .set .n small{display:block;font:600 10px/1 Barlow,sans-serif;letter-spacing:.02em;margin-top:2px;color:var(--mute)}
+.set.uni{grid-template-columns:28px minmax(0,1.1fr) minmax(0,.8fr) minmax(0,.8fr) 54px;gap:6px}
 .finish{margin-top:18px;padding:16px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
 .finish h2{font-size:28px}
 .pain{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
@@ -229,12 +230,12 @@ const fmtRest=s=>s>=60?(Math.floor(s/60)+':'+String(s%60).padStart(2,'0')):s+' s
 
 /* ---------- PROGRAMA ---------- */
 const DAYS=[
- {id:'pullA',k:'Fuerza',n:'Pull A',d:'Lun',f:'Dorsal',fp:'Dorsal ancho (tirones verticales y pullover)',fs:'Bíceps cabeza larga · braquial · deltoides posterior',fx:'Día de amplitud: jalón y pullover para el dorsal; remo con apoyo de pecho como complemento.'},
- {id:'pushA',k:'Fuerza',n:'Push A',d:'Mar',f:'Pecho',fp:'Pectoral (máquina Hammer y poleas)',fs:'Tríceps, sobre todo la cabeza larga · deltoides lateral',fx:'Día de pecho: máquina Hammer pesada y poleas, donde mejor lo notas. Puedes apretar cerca del fallo sin spotter.'},
- {id:'legsA',k:'Fuerza',n:'Legs A',d:'Mié',f:'Cuádriceps',fp:'Cuádriceps',fs:'Glúteo · isquiotibiales (curl femoral) · gemelos',fx:'Día dominante de rodilla: hack, prensa, búlgara y extensiones.'},
- {id:'pullB',k:'Reps',n:'Pull B',d:'Jue',f:'Espalda media',fp:'Espalda media (romboides, trapecio medio) y dorsal',fs:'Bíceps cabeza corta · deltoides posterior',fx:'Día de grosor: dominadas y remos horizontales; el dorsal sigue trabajando, pero con más tirón horizontal que el Pull A.'},
- {id:'pushB',k:'Reps',n:'Push B',d:'Vie',f:'Pecho alto · hombro',fp:'Pectoral superior y deltoides',fs:'Tríceps · braquial (curl martillo extra)',fx:'Inclinado pesado en Smith con topes para abrir y más volumen de deltoides lateral.'},
- {id:'legsB',k:'Reps',n:'Legs B',d:'Sáb',f:'Glúteo · femoral',fp:'Glúteo mayor e isquiotibiales',fs:'Cuádriceps (prensa con pies altos y zancadas) · glúteo medio · dorsal (jalón extra)',fx:'Día dominante de cadera, pero sin bisagras cargadas: hip thrust y curl femoral sustituyen al peso muerto rumano.'}];
+ {id:'legsA',k:'Fuerza',n:'Legs A',d:'Lun',f:'Cuádriceps',fp:'Cuádriceps',fs:'Glúteo · isquiotibiales (curl femoral) · gemelos',fx:'Día dominante de rodilla: hack, prensa, búlgara y extensiones.'},
+ {id:'pullA',k:'Fuerza',n:'Pull A',d:'Mar',f:'Dorsal',fp:'Dorsal ancho (tirones verticales y pullover)',fs:'Bíceps cabeza larga · braquial · deltoides posterior',fx:'Día de amplitud: jalón y pullover para el dorsal; remo con apoyo de pecho como complemento.'},
+ {id:'pushA',k:'Fuerza',n:'Push A',d:'Mié',f:'Pecho',fp:'Pectoral (máquina Hammer y poleas)',fs:'Tríceps, sobre todo la cabeza larga · deltoides lateral',fx:'Día de pecho: máquina Hammer pesada y poleas, donde mejor lo notas. Puedes apretar cerca del fallo sin spotter.'},
+ {id:'legsB',k:'Reps',n:'Legs B',d:'Jue',f:'Glúteo · femoral',fp:'Glúteo mayor e isquiotibiales',fs:'Cuádriceps (prensa con pies altos y zancadas) · glúteo medio · dorsal (jalón extra)',fx:'Día dominante de cadera, pero sin bisagras cargadas: hip thrust y curl femoral sustituyen al peso muerto rumano.'},
+ {id:'pullB',k:'Reps',n:'Pull B',d:'Vie',f:'Espalda media',fp:'Espalda media (romboides, trapecio medio) y dorsal',fs:'Bíceps cabeza corta · deltoides posterior',fx:'Día de grosor: dominadas y remos horizontales; el dorsal sigue trabajando, pero con más tirón horizontal que el Pull A.'},
+ {id:'pushB',k:'Reps',n:'Push B',d:'Sáb',f:'Pecho alto · hombro',fp:'Pectoral superior y deltoides',fs:'Tríceps · braquial (curl martillo extra)',fx:'Inclinado pesado en Smith con topes para abrir y más volumen de deltoides lateral.'}];
 const dayName=id=>(DAYS.find(d=>d.id===id)||{}).n||id;
 const WEEKS=[null,
  {t:'Calibración',rir:'3',rirI:'3',add:0,txt:'Semana para encontrar tus pesos de fuerza (días A) y de reps (días B). La primera serie de cada ejercicio es de prueba: al marcarla, dile a la app cuántas reps te quedaban y te dirá si subir, mantener o bajar. RIR 3 en todo, nada cerca del fallo.'},
@@ -354,7 +355,7 @@ function spec(ex,w,d=S.d){
   if(ex.cardio&&ex.hiit){const mn=CARDIO[w];return{sets:1,reps:mn+' min · zona 2 (hoy sin intervalos por el dolor)',rest:0,rir:'Zona 2',iso:{h:mn*60,k:1,g:0},name:'Cardio zona 2: elíptica o bici con respaldo',note:'',cardio:1}}
   if(ex.cardio){const mn=(ex.mins||CARDIO)[w];return{sets:1,reps:mn+' min · zona 2',rest:0,rir:'Zona 2',iso:{h:mn*60,k:1,g:0},name:ex.n,note:'',cardio:1}}
   if(ex.core){const ph=phaseFor(w,d),p=ex.ph[ph];return{sets:Math.min(p.s,2),reps:p.r,rest:ex.rest,rir:'Control, sin dolor',iso:p.h?{h:p.h,k:p.k||1,g:p.g||3}:null,name:p.n||ex.n,note:p.c||'',fase:ph+1}}
-  const W=WEEKS[w],adj=m!=='normal',l=L(w,d);const ns=W.dl?Math.max(1,Math.round(ex.s*.6)):ex.s+(ex.p&&!adj?W.add:0),uni=!!(l&&l.alt&&l.alt[ex.id]?ex.alt.u:ex.u);return{sets:ns*(uni?2:1),lsets:ns,uni,reps:ex.alt.r&&l&&l.alt&&l.alt[ex.id]?ex.alt.r:ex.r,rest:ex.rest,rir:adj&&!W.dl?(ex.i?W.rirI:W.rir).replace(/\d/g,n=>+n+1)+' (hoy +1)':(ex.i?W.rirI:W.rir),iso:null,name:ex.n,note:'',hidden:m==='recuperacion'&&!(l&&l.showAll)};
+  const W=WEEKS[w],adj=m!=='normal',l=L(w,d);const ns=W.dl?Math.max(1,Math.round(ex.s*.6)):ex.s+(ex.p&&!adj?W.add:0),uni=!!(l&&l.alt&&l.alt[ex.id]?ex.alt.u:ex.u);return{sets:ns,lsets:ns,uni,reps:ex.alt.r&&l&&l.alt&&l.alt[ex.id]?ex.alt.r:ex.r,rest:ex.rest,rir:adj&&!W.dl?(ex.i?W.rirI:W.rir).replace(/\d/g,n=>+n+1)+' (hoy +1)':(ex.i?W.rirI:W.rir),iso:null,name:ex.n,note:'',hidden:m==='recuperacion'&&!(l&&l.showAll)};
 }
 function setsOf(w,d,ex){const l=L(w,d);const e=l&&l.ex[keyOf(ex,l)];return e?e.s:[]}
 function getSet(ex,i){const e=entry(ex);while(e.s.length<=i)e.s.push({d:0,w:'',r:''});return e.s[i]}
@@ -475,18 +476,40 @@ function painMsg(p){
   if(p<=4)return'<div class="msg w">Por encima de tu basal. Mañana comprueba que vuelva a 0–2. Si no vuelve, la próxima sesión repite cargas (no subas) y usa alternativas en lo que moleste.</div>';
   return'<div class="msg x">Dolor alto. Próxima sesión: baja cargas 20–30 % y quita las series extra ★. Si se repite dos sesiones seguidas, o aparece dolor hacia la pierna, hormigueo o debilidad, consulta con tu médico o fisio. Ve a urgencias si pierdes el control de la orina o las heces, o se te adormece la zona genital.</div>';
 }
-function calAdvice(sp,st){const r=parseInt(st.r,10),x=st.x;if(!(r>0))return{c:'w',t:'Anota las reps que hiciste para poder calcularlo.'};
+function calAdvice(sp,st){const r1=parseInt(st.r,10),r2=parseInt(st.r2,10),r=sp.uni&&r2>0&&r1>0?Math.min(r1,r2):r1,x=st.x;if(!(r>0))return{c:'w',t:'Anota las reps que hiciste para poder calcularlo.'};
   const nums=(sp.reps.match(/\d+/g)||[]).map(Number),lo=nums[0]||r,hi=nums[1]||lo,tgt=S.w===1?3:(parseInt(String(sp.rir),10)||2),adj=r+x-tgt;
   const warn=x<tgt-1?' Ojo: fuiste más cerca del fallo de lo previsto.':'';
   if(adj>hi)return{c:'ok',t:`Sube un poco (≈5–10 %, una placa o la mancuerna siguiente) en la próxima serie.${warn}`};
   if(adj<lo)return{c:'x',t:`Baja ≈10 % en la próxima serie.${warn}`};
-  return{c:'b',t:`Mantén: ese es tu peso para ${sp.reps} reps.${warn}`}}
-function calBox(ex,sp,xi,i,st,pv){if(sp.iso||ex.core||ex.cardio||!st.d||!(S.w===1||!pv))return'';
-  if(st.x!=null){const a=calAdvice(sp,st);return`<div class="cal ${a.c}">${st.x>=5?'5+':st.x} en reserva → ${a.t} <button class="calx" data-cal="${xi}|${i}|-1" aria-label="Cambiar respuesta">cambiar</button></div>`}
+  return{c:'b',t:`Mantén: ese es tu peso para ${sp.reps.replace(/\/(lado|pierna)/,'').replace(/ ·.*$/,'')} reps${sp.uni?' por lado':''}.${warn}`}}
+function repsOf(sp,st){const r1=parseInt(st.r,10),r2=parseInt(st.r2,10);return sp.uni&&r2>0&&r1>0?Math.min(r1,r2):r1}
+function rangeOf(sp){const n=(sp.reps.match(/\d+/g)||[]).map(Number);return[n[0]||0,n[1]||n[0]||0]}
+function effAdvice(sp,st,i){const r=repsOf(sp,st),[lo,hi]=rangeOf(sp),x=st.x,tn=(String(sp.rir).match(/\d+/g)||['2']).map(Number),tlo=tn[0],thi=tn[1]??tn[0],last=i>=sp.sets-1;
+  if(x<tlo)return x===0?{c:'w',t:`Llegaste al fallo; hoy tocaba RIR ${sp.rir}. ${last?'Para la próxima sesión mantén el peso y guarda algo de margen.':'Mantén el peso en la siguiente: es normal que bajen las reps. Si cae por debajo de '+lo+', la app te propone bajar.'}`}:{c:'w',t:`Un poco más cerca del fallo de lo previsto (RIR ${sp.rir}). Mantén el peso y guarda una rep más de margen.`};
+  if(x>thi)return r>=hi?{c:'ok',up:1,t:`Te sobraban reps en el tope del rango: ${last?'la próxima sesión sube una placa o la mancuerna siguiente.':'sube un poco en la siguiente serie.'}`}:{c:'ok',t:`Te sobraban reps: en la siguiente apura hasta ${hi} con el mismo peso.`};
+  return{c:'b',t:'Justo en el esfuerzo previsto. Mantén el peso.'}}
+function calBox(ex,sp,xi,i,st,pv){if(sp.iso||ex.core||ex.cardio||!st.d)return'';const cm=S.w===1||!pv;
+  if(!cm){const r=repsOf(sp,st),[lo,hi]=rangeOf(sp);if(!(r>=lo&&r<=hi))return'';
+    if(st.x!=null){const a=effAdvice(sp,st,i),w=pnum(st.w),ty=loadType(ex),nx=setsOf(S.w,S.d,ex)[i+1],nw=a.up&&w>0&&i<sp.sets-1&&!(nx&&nx.d)?roundLoad(w*1.05,ty):0;
+      return`<div class="cal ${a.c}">${st.x===0?'Fallo':(st.x>=5?'5+':st.x)+' en reserva'} → ${a.t}${nw&&nw!==w?` <button class="calx" data-dec="${xi}|${i+1}|${nw}">Usar ${nw} en la siguiente</button>`:''} <button class="calx" data-cal="${xi}|${i}|-1" aria-label="Cambiar respuesta">cambiar</button></div>`}
+    if(CAL!==xi+'|'+i)return'';
+    return`<div class="cal q"><span>Llegaste a ${r}. ¿Te quedaban reps o fue el fallo?</span><div class="calb">${[0,1,2,3,4,5].map(v=>`<button data-cal="${xi}|${i}|${v}">${v===0?'Fallo':v===5?'5+':v}</button>`).join('')}</div></div>`}
+  if(st.x!=null){const a=calAdvice(sp,st),w=pnum(st.w),ty=loadType(ex),nx=setsOf(S.w,S.d,ex)[i+1],can=w>0&&i<sp.sets-1&&!(nx&&nx.d)&&(a.c==='x'||a.c==='ok'),nw=can?roundLoad(w*(a.c==='x'?.9:1.075),ty):0;const nwOk=can&&nw!==w;return`<div class="cal ${a.c}">${st.x>=5?'5+':st.x} en reserva → ${a.t}${nwOk?` <button class="calx" data-dec="${xi}|${i+1}|${nw}">Usar ${nw} en la siguiente</button>`:''} <button class="calx" data-cal="${xi}|${i}|-1" aria-label="Cambiar respuesta">cambiar</button></div>`}
   if(CAL!==xi+'|'+i)return'';
   return`<div class="cal q"><span>¿Cuántas reps más podías hacer con buena técnica?</span><div class="calb">${[0,1,2,3,4,5].map(v=>`<button data-cal="${xi}|${i}|${v}">${v===5?'5+':v}</button>`).join('')}</div></div>`}
 let CAL=null;
-function bestTxt(s,iso){const d=(s||[]).filter(x=>x&&(x.w||x.r));if(!d.length)return'';return d.map(x=>(x.w||'–')+(iso?(typeof iso==='string'?iso:' kg'):'×'+(x.r||'–'))).join(' · ')}
+const pnum=v=>parseFloat(String(v||'').replace(',','.'));
+function roundLoad(v,ty){const st=ty==='plates'||ty==='bar'?2.5:1;return Math.max(st,Math.round(v/st)*st)}
+function rangeBox(ex,sp,xi,i,st,pv,s){if(sp.iso||ex.core||ex.cardio||!st.d||S.w===1||!pv)return'';
+  const r1=parseInt(st.r,10),r2=parseInt(st.r2,10),r=sp.uni&&r2>0&&r1>0?Math.min(r1,r2):r1;if(!(r>0))return'';
+  const nums=(sp.reps.match(/\d+/g)||[]).map(Number),lo=nums[0]||r,hi=nums[1]||lo,w=pnum(st.w),ty=loadType(ex),u=ty?LT[ty].u:'kg';
+  const nxt=s[i+1],last=i>=sp.sets-1;
+  if(r<lo){if(!(w>0))return`<div class="cal x">Te quedaste en ${r}, por debajo del rango (${lo}–${hi}). Baja ≈10 % en la siguiente.</div>`;
+    const nw=roundLoad(w*.9,ty);
+    return`<div class="cal x">Te quedaste en ${r}, por debajo del rango (${lo}–${hi}). ${last?`La próxima sesión empieza con ≈<b>${nw} ${esc(u)}</b>.`:`Para la siguiente serie baja a ≈<b>${nw} ${esc(u)}</b>.`}${!last&&!(nxt&&nxt.d)?` <button class="calx" data-dec="${xi}|${i+1}|${nw}">Usar ${nw}</button>`:''}</div>`}
+  if(r>hi)return`<div class="cal ok">Pasaste el rango (${r} de ${lo}–${hi}). ${last?'La próxima sesión sube una placa o la mancuerna siguiente.':'Si en la siguiente también te sobran, sube la próxima sesión.'}</div>`;
+  return''}
+function bestTxt(s,iso){const d=(s||[]).filter(x=>x&&(x.w||x.r||x.r2));if(!d.length)return'';return d.map(x=>(x.w||'–')+(iso?(typeof iso==='string'?iso:' kg'):'×'+(x.r||'–')+(x.r2?'/'+x.r2:''))).join(' · ')}
 function card(ex,xi,pos=xi,all=false){
   const ty=loadType(ex),U=ty?LT[ty].u:'kg';
   const sp=spec(ex,S.w),alt=isAlt(ex),name=alt?ex.alt.n:sp.name,cue=alt?ex.alt.c:ex.cue+(sp.note?' '+sp.note:'');
@@ -498,8 +521,8 @@ function card(ex,xi,pos=xi,all=false){
   const head=`<button class="exhd" data-tog="${xi}" aria-expanded="${open}"><span class="bn">${all?'✓':pos+1}</span><span style="flex:1;min-width:0"><h3>${esc(name)}${ex.p?' <span class="star">★</span>':''}</h3><span class="sub">${sub}</span>${dots}</span>${isCur?'<span class="now">Ahora</span>':''}<span class="chev">${open?'–':'+'}</span></button>`;
   if(!open)return`<article class="ex col ${all?'done':''} ${isCur?'cur':''}" id="ex${xi}">${head}</article>`;
   const rows=[...Array(sp.sets).keys()].map(i=>{const st=s[i]||{},p=pv&&pv.s[i]||{},on=!!st.d,cls=`${on?'on':''} ${i===nx&&!all?'nx':''}`,pop=JUST===xi+'|'+i?'pop':'';
-    if(sp.iso)return`<div class="set iso ${cls}"><span class="n">${sp.uni?`${(i>>1)+1}<small>${i%2?'DER':'IZQ'}</small>`:i+1}</span><button class="isob" data-iso="${xi}|${i}">▶ ${sp.iso.tot?sp.iso.tot+' min (intervalos)':sp.cardio?Math.round(sp.iso.h/60)+' min':(sp.iso.k>1?sp.iso.k+' × ':'')+sp.iso.h+' s'}</button><input inputmode="decimal" data-in="${xi}|${i}|w" value="${esc(st.w)}" placeholder="${esc(p.w||(sp.cardio?'min hechos':'kg'))}" aria-label="Carga serie ${i+1}"><button class="chk ${pop}" data-chk="${xi}|${i}" aria-pressed="${on}" aria-label="Serie ${i+1} hecha">✓</button></div>`;
-    return`<div class="set ${cls}"><span class="n">${sp.uni?`${(i>>1)+1}<small>${i%2?'DER':'IZQ'}</small>`:i+1}</span><input inputmode="decimal" data-in="${xi}|${i}|w" value="${esc(st.w)}" placeholder="${esc(p.w||U)}" aria-label="Peso serie ${i+1}"><input inputmode="numeric" data-in="${xi}|${i}|r" value="${esc(st.r)}" placeholder="${esc(p.r||'reps')}" aria-label="Reps serie ${i+1}"><button class="chk ${pop}" data-chk="${xi}|${i}" aria-pressed="${on}" aria-label="Serie ${i+1} hecha">✓</button></div>`+calBox(ex,sp,xi,i,st,pv)}).join('');
+    if(sp.iso)return`<div class="set iso ${cls}"><span class="n">${i+1}</span><button class="isob" data-iso="${xi}|${i}">▶ ${sp.iso.tot?sp.iso.tot+' min (intervalos)':sp.cardio?Math.round(sp.iso.h/60)+' min':(sp.iso.k>1?sp.iso.k+' × ':'')+sp.iso.h+' s'}</button><input inputmode="decimal" data-in="${xi}|${i}|w" value="${esc(st.w)}" placeholder="${esc(p.w||(sp.cardio?'min hechos':'kg'))}" aria-label="Carga serie ${i+1}"><button class="chk ${pop}" data-chk="${xi}|${i}" aria-pressed="${on}" aria-label="Serie ${i+1} hecha">✓</button></div>`;
+    return`<div class="set ${cls} ${sp.uni?'uni':''}"><span class="n">${i+1}</span><input inputmode="decimal" data-in="${xi}|${i}|w" value="${esc(st.w)}" placeholder="${esc(p.w||U)}" aria-label="Peso serie ${i+1}"><input inputmode="numeric" data-in="${xi}|${i}|r" value="${esc(st.r)}" placeholder="${esc(p.r||(sp.uni?'izq.':'reps'))}" aria-label="Reps serie ${i+1}${sp.uni?' lado izquierdo':''}">${sp.uni?`<input inputmode="numeric" data-in="${xi}|${i}|r2" value="${esc(st.r2)}" placeholder="${esc(p.r2||'der.')}" aria-label="Reps serie ${i+1} lado derecho">`:''}<button class="chk ${pop}" data-chk="${xi}|${i}" aria-pressed="${on}" aria-label="Serie ${i+1} hecha">✓</button></div>`+calBox(ex,sp,xi,i,st,pv)+rangeBox(ex,sp,xi,i,st,pv,s)}).join('');
   const ek=cur()&&cur().ex[keyOf(ex)],mol=ek&&ek.m!=null?ek.m:null,mh=molHist(ex).filter(x=>x.w!==S.w),om=openMol.has(ex.id);
   const m=musOf(ex.id);
   const q=qOf(ex),sts=stations(ex),po=!pv&&prevOther(ex);
@@ -513,7 +536,7 @@ function card(ex,xi,pos=xi,all=false){
    ${ltRow}${eqRow}${last}
    ${mh.length?`<div class="prev">Molestia en semanas anteriores: <b>${mh.map(x=>'S'+x.w+': '+x.m).join(' · ')}</b></div>`:''}
    <details class="tech"><summary>Técnica</summary><p class="cue" style="margin:6px 0 0">${esc(cue)}</p>${ex.opt&&!alt?`<div class="altinfo">${esc(ex.opt)}</div>`:''}</details>
-   <div class="sets">${!sp.iso?`<div class="set hd"><span></span><span>${esc(U)}</span><span>reps</span><span></span></div>`:''}${rows}</div>
+   <div class="sets">${!sp.iso?`<div class="set hd ${sp.uni?'uni':''}"><span></span><span>${esc(U)}</span>${sp.uni?'<span>reps izq.</span><span>reps der.</span>':'<span>reps</span>'}<span></span></div>`:''}${rows}</div>
    <div class="exf"><button class="btn ghost sm" data-alt="${xi}">${alt?'↺ Original':'⇄ Alternativa'}</button><button class="btn ghost sm molb ${mol==null?'':mol<=2?'g':mol<=4?'a':'x'}" data-mol="${xi}" aria-expanded="${om}">Molestia ${mol==null?'–':mol+'/10'}</button></div>
    ${om?`<div class="molp"><p class="note" style="margin:0">¿Cuánto te molestó la lumbar con este ejercicio? (0 = nada). Toca el mismo número para borrarlo.</p>${scale('molv',mol,xi+'|')}${molMsg(mol)}</div>`:''}</div></article>`;
 }
@@ -568,9 +591,9 @@ function isoFinish(complete){
 /* ---------- ACCIONES ---------- */
 function nextInfo(xi,i){
   const list=EX[S.d],order=[...list.keys()].filter(k=>!spec(list[k],S.w).hidden).sort((a,b)=>rk(list[a])-rk(list[b])||a-b);
-  const fmtSet=(ex,k)=>{const sp=spec(ex,S.w),pv=prev(ex),p=pv&&pv.s[k]||{},ss=setsOf(S.w,S.d,ex),st=ss[k]||{},b=(sp.uni&&k>1?ss[k-2]:k>0&&ss[k-1])||{};const w=st.w||p.w||b.w,r=st.r||p.r||b.r;return(w?w+(sp.cardio?' min':' kg'):'')+(!sp.iso&&r?(w?' × ':'')+r:'')};
+  const fmtSet=(ex,k)=>{const sp=spec(ex,S.w),pv=prev(ex),p=pv&&pv.s[k]||{},ss=setsOf(S.w,S.d,ex),st=ss[k]||{},b=k>0&&ss[k-1]||{};const w=st.w||p.w||b.w,r=(st.r||p.r||b.r)+(sp.uni&&(st.r2||p.r2||b.r2)?'/'+(st.r2||p.r2||b.r2):'');return(w?w+(sp.cardio?' min':' kg'):'')+(!sp.iso&&r?(w?' × ':'')+r:'')};
   const ex=list[xi],sp=spec(ex,S.w),s=setsOf(S.w,S.d,ex),k=[...Array(sp.sets).keys()].find(j=>!(s[j]&&s[j].d));
-  if(k!=null){const f=fmtSet(ex,k);return sp.uni?`Luego: serie ${(k>>1)+1}/${sp.lsets} · lado ${k%2?'derecho':'izquierdo'}${f?' · '+f:''}`:`Luego: serie ${k+1}/${sp.sets}${f?' · '+f:''}`}
+  if(k!=null){const f=fmtSet(ex,k);return`Luego: serie ${k+1}/${sp.sets}${f?' · '+f:''}`}
   for(const o of order){const e=list[o],p2=spec(e,S.w),s2=setsOf(S.w,S.d,e),k2=[...Array(p2.sets).keys()].find(j=>!(s2[j]&&s2[j].d));if(k2!=null){const f=fmtSet(e,k2);return`Siguiente ejercicio: ${isAlt(e)?e.alt.n:p2.name}${f?' · '+f:''}`}}
   return'Era la última serie: ¡a cerrar la sesión!';
 }
@@ -578,13 +601,13 @@ function markSet(xi,i,force){
   const ex=EX[S.d][xi],sp=spec(ex,S.w),l=cur(true),st=getSet(ex,i);
   st.d=force?1:(st.d?0:1);
   if(st.d){
-    const s=setsOf(S.w,S.d,ex),pv=prev(ex),p=pv&&pv.s[i]||{},b=(sp.uni&&i>1?s[i-2]:i>0&&s[i-1])||{};entry(ex).t=loadType(ex)||undefined;
-    if(!st.w)st.w=sp.cardio?String(sp.iso.tot||Math.round(sp.iso.h/60)):(b.w||p.w||'');if(!sp.iso&&!st.r)st.r=p.r||b.r||'';
+    const s=setsOf(S.w,S.d,ex),pv=prev(ex),p=pv&&pv.s[i]||{},b=i>0&&s[i-1]||{};entry(ex).t=loadType(ex)||undefined;
+    if(!st.w)st.w=sp.cardio?String(sp.iso.tot||Math.round(sp.iso.h/60)):(b.w||p.w||'');if(!sp.iso&&!st.r)st.r=p.r||b.r||'';if(sp.uni&&!st.r2)st.r2=p.r2||b.r2||st.r||'';
     if(!l.t0)l.t0=Date.now();JUST=xi+'|'+i;CAL=xi+'|'+i;buzz(40);
   }
   save();
   const wasCur=CURX===xi,y=scrollY;
-  if(st.d&&!l.t1&&sp.rest>0&&!(sp.uni&&i%2===0))startRest(sp.rest,(isAlt(ex)?ex.alt.n:sp.name),nextInfo(xi,i));
+  if(st.d&&!l.t1&&sp.rest>0)startRest(sp.rest,(isAlt(ex)?ex.alt.n:sp.name),nextInfo(xi,i));
   renderTrain();scrollTo({top:y});
   if(st.d&&wasCur&&CURX!==xi&&CURX>=0){EXP.delete(ex.id);setTimeout(()=>document.getElementById('ex'+CURX)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}),450)}
 }
@@ -614,6 +637,7 @@ $('#v-train').addEventListener('click',async e=>{
   if(b.dataset.dsave){saveDur();return}
   if(b.dataset.cal){const[xi,i,v]=b.dataset.cal.split('|').map(Number),st=getSet(EX[S.d][xi],i);if(v<0){delete st.x;CAL=xi+'|'+i}else{st.x=v;CAL=null}save();const y=scrollY;renderTrain();scrollTo({top:y});return}
   if(b.dataset.lt){const[xi,k]=b.dataset.lt.split('|'),ex=EX[S.d][+xi];S.lt=S.lt||{};const key=ltKey(ex);S.lt[key]=loadType(ex)===k?null:k;const e=cur()&&cur().ex[keyOf(ex)];if(e&&e.s.some(x=>x.w||x.r))e.t=S.lt[key]||undefined;save();const y=scrollY;renderTrain();scrollTo({top:y});return}
+  if(b.dataset.dec){const[xi,i,v]=b.dataset.dec.split('|'),st=getSet(EX[S.d][+xi],+i);st.w=String(v);save();const y=scrollY;renderTrain();scrollTo({top:y});return}
   if(b.dataset.molv){const[xi,v]=b.dataset.molv.split('|').map(Number),ex=EX[S.d][xi],l=cur(true),k=keyOf(ex,l),e=l.ex[k]||(l.ex[k]={s:[]});e.m=e.m===v?null:v;save();const y=scrollY;renderTrain();scrollTo({top:y});return}
   if(b.dataset.pain){const l=cur(true),v=+b.dataset.pain;l.pain=l.pain===v?null:v;save();renderTrain();$('#endBox').scrollIntoView({block:'start'});return}
   if(b.id==='finBtn'){const l=cur(true);if(l.t1){reopen(l);save();renderTrain();return}openEnd();return}
@@ -658,7 +682,7 @@ function clean(raw){
   for(const[k,l]of Object.entries(st.log)){if(!VALID.test(k)||!l||typeof l!=='object')continue;const o={ex:{},alt:{},pain:null,t0:num(l.t0),t1:num(l.t1)};
     const p=num(l.pain);o.pain=p!=null&&p>=0&&p<=10?Math.round(p):null;if(typeof l.g==='string'&&l.g.trim())o.g=l.g.trim().slice(0,24);const ac=num(l.acc);if(ac!=null&&ac>=0&&ac<86400)o.acc=ac;const pr=num(l.pre);o.pre=pr!=null&&pr>=0&&pr<=10?Math.round(pr):null;if(MODES[l.mode])o.mode=l.mode;if(l.showAll)o.showAll=true;if(Array.isArray(l.autoAlt))o.autoAlt=l.autoAlt.filter(x=>/^[a-z0-9]{2,6}$/.test(x)).slice(0,20);
     for(const[a,v]of Object.entries(l.alt||{}))if(/^[a-z0-9]{2,6}$/.test(a))o.alt[a]=!!v;
-    for(const[ek,e]of Object.entries(l.ex||{})){if(!/^[a-z0-9]{2,6}(~a)?$/.test(ek)||!e||!Array.isArray(e.s))continue;o.ex[ek]={s:e.s.slice(0,8).map(s=>{const o2={d:s&&s.d?1:0,w:str(s&&s.w),r:str(s&&s.r)};const x=s&&num(s.x);if(x!=null&&x>=0&&x<=5)o2.x=x;return o2})};if(typeof e.q==='string'&&e.q.trim())o.ex[ek].q=e.q.trim().slice(0,24);if(e.t&&LT[e.t])o.ex[ek].t=e.t;const m=num(e.m);if(m!=null&&m>=0&&m<=10)o.ex[ek].m=Math.round(m)}
+    for(const[ek,e]of Object.entries(l.ex||{})){if(!/^[a-z0-9]{2,6}(~a)?$/.test(ek)||!e||!Array.isArray(e.s))continue;o.ex[ek]={s:e.s.slice(0,8).map(s=>{const o2={d:s&&s.d?1:0,w:str(s&&s.w),r:str(s&&s.r)};if(s&&s.r2)o2.r2=str(s.r2);const x=s&&num(s.x);if(x!=null&&x>=0&&x<=5)o2.x=x;return o2})};if(typeof e.q==='string'&&e.q.trim())o.ex[ek].q=e.q.trim().slice(0,24);if(e.t&&LT[e.t])o.ex[ek].t=e.t;const m=num(e.m);if(m!=null&&m>=0&&m<=10)o.ex[ek].m=Math.round(m)}
     log[k]=o}
   const eq={};for(const[k,a]of Object.entries(st.eq||{}))if(/^[a-z0-9]{2,6}(~a)?$/.test(k)&&Array.isArray(a))eq[k]=a.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,24)).slice(0,6);
   const gyms=Array.isArray(st.gyms)?st.gyms.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,24)).slice(0,8):[];
@@ -669,7 +693,7 @@ let PENDING=null;
 function renderData(){
   const sm=summarize(S);
   $('#v-data').innerHTML=`<h2 style="font-size:32px;margin-top:20px">Tus datos</h2>
-  <p class="note">Versión de la app: <b>24</b> · Se guardan solo en este navegador. Para pasarlos a otro dispositivo, exporta aquí e importa allá.</p>
+  <p class="note">Versión de la app: <b>28</b> · Se guardan solo en este navegador. Para pasarlos a otro dispositivo, exporta aquí e importa allá.</p>
   <div class="sum"><b>En este navegador</b>${sumHTML(sm)}</div>
   ${molMap()}
   <h3 style="font-size:24px;margin-top:22px">Exportar historial</h3>
