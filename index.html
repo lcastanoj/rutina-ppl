@@ -488,7 +488,7 @@ function effAdvice(sp,st,i){const r=repsOf(sp,st),[lo,hi]=rangeOf(sp),x=st.x,tn=
   if(x<tlo)return x===0?{c:'w',t:`Llegaste al fallo; hoy tocaba RIR ${sp.rir}. ${last?'Para la próxima sesión mantén el peso y guarda algo de margen.':'Mantén el peso en la siguiente: es normal que bajen las reps. Si cae por debajo de '+lo+', la app te propone bajar.'}`}:{c:'w',t:`Un poco más cerca del fallo de lo previsto (RIR ${sp.rir}). Mantén el peso y guarda una rep más de margen.`};
   if(x>thi)return r>=hi?{c:'ok',up:1,t:`Te sobraban reps en el tope del rango: ${last?'la próxima sesión sube una placa o la mancuerna siguiente.':'sube un poco en la siguiente serie.'}`}:{c:'ok',t:`Te sobraban reps: en la siguiente apura hasta ${hi} con el mismo peso.`};
   return{c:'b',t:'Justo en el esfuerzo previsto. Mantén el peso.'}}
-function calBox(ex,sp,xi,i,st,pv){if(sp.iso||ex.core||ex.cardio||!st.d)return'';const cm=S.w===1||!pv;
+function calBox(ex,sp,xi,i,st,pv){if(sp.iso||ex.core||ex.cardio||!st.d)return'';const cm=S.w===1||!pv;{const r=repsOf(sp,st),[lo,hi]=rangeOf(sp);if(r>0&&!(r>=lo&&r<=hi))return''}
   if(!cm){const r=repsOf(sp,st),[lo,hi]=rangeOf(sp);if(!(r>=lo&&r<=hi))return'';
     if(st.x!=null){const a=effAdvice(sp,st,i),w=pnum(st.w),ty=loadType(ex),nx=setsOf(S.w,S.d,ex)[i+1],nw=a.up&&w>0&&i<sp.sets-1&&!(nx&&nx.d)?roundLoad(w*1.05,ty):0;
       return`<div class="cal ${a.c}">${st.x===0?'Fallo':(st.x>=5?'5+':st.x)+' en reserva'} → ${a.t}${nw&&nw!==w?` <button class="calx" data-dec="${xi}|${i+1}|${nw}">Usar ${nw} en la siguiente</button>`:''} <button class="calx" data-cal="${xi}|${i}|-1" aria-label="Cambiar respuesta">cambiar</button></div>`}
@@ -500,14 +500,14 @@ function calBox(ex,sp,xi,i,st,pv){if(sp.iso||ex.core||ex.cardio||!st.d)return'';
 let CAL=null;
 const pnum=v=>parseFloat(String(v||'').replace(',','.'));
 function roundLoad(v,ty){const st=ty==='plates'||ty==='bar'?2.5:1;return Math.max(st,Math.round(v/st)*st)}
-function rangeBox(ex,sp,xi,i,st,pv,s){if(sp.iso||ex.core||ex.cardio||!st.d||S.w===1||!pv)return'';
+function rangeBox(ex,sp,xi,i,st,pv,s){if(sp.iso||ex.core||ex.cardio||!st.d)return'';
   const r1=parseInt(st.r,10),r2=parseInt(st.r2,10),r=sp.uni&&r2>0&&r1>0?Math.min(r1,r2):r1;if(!(r>0))return'';
   const nums=(sp.reps.match(/\d+/g)||[]).map(Number),lo=nums[0]||r,hi=nums[1]||lo,w=pnum(st.w),ty=loadType(ex),u=ty?LT[ty].u:'kg';
   const nxt=s[i+1],last=i>=sp.sets-1;
   if(r<lo){if(!(w>0))return`<div class="cal x">Te quedaste en ${r}, por debajo del rango (${lo}–${hi}). Baja ≈10 % en la siguiente.</div>`;
     const nw=roundLoad(w*.9,ty);
     return`<div class="cal x">Te quedaste en ${r}, por debajo del rango (${lo}–${hi}). ${last?`La próxima sesión empieza con ≈<b>${nw} ${esc(u)}</b>.`:`Para la siguiente serie baja a ≈<b>${nw} ${esc(u)}</b>.`}${!last&&!(nxt&&nxt.d)?` <button class="calx" data-dec="${xi}|${i+1}|${nw}">Usar ${nw}</button>`:''}</div>`}
-  if(r>hi)return`<div class="cal ok">Pasaste el rango (${r} de ${lo}–${hi}). ${last?'La próxima sesión sube una placa o la mancuerna siguiente.':'Si en la siguiente también te sobran, sube la próxima sesión.'}</div>`;
+  if(r>hi){const cm=S.w===1||!pv,uw=cm&&!last&&w>0&&!(nxt&&nxt.d)?roundLoad(w*1.075,ty):0;return`<div class="cal ok">Pasaste el rango (${r} de ${lo}–${hi}). ${last?'La próxima sesión sube una placa o la mancuerna siguiente.':cm?`Estás calibrando: sube en la siguiente serie${uw&&uw!==w?` a ≈<b>${uw} ${esc(u)}</b>`:''}.`:'Si en la siguiente también te sobran, sube la próxima sesión.'}${uw&&uw!==w?` <button class="calx" data-dec="${xi}|${i+1}|${uw}">Usar ${uw}</button>`:''}</div>`}
   return''}
 function bestTxt(s,iso){const d=(s||[]).filter(x=>x&&(x.w||x.r||x.r2));if(!d.length)return'';return d.map(x=>(x.w||'–')+(iso?(typeof iso==='string'?iso:' kg'):'×'+(x.r||'–')+(x.r2?'/'+x.r2:''))).join(' · ')}
 function card(ex,xi,pos=xi,all=false){
@@ -693,7 +693,7 @@ let PENDING=null;
 function renderData(){
   const sm=summarize(S);
   $('#v-data').innerHTML=`<h2 style="font-size:32px;margin-top:20px">Tus datos</h2>
-  <p class="note">Versión de la app: <b>28</b> · Se guardan solo en este navegador. Para pasarlos a otro dispositivo, exporta aquí e importa allá.</p>
+  <p class="note">Versión de la app: <b>29</b> · Se guardan solo en este navegador. Para pasarlos a otro dispositivo, exporta aquí e importa allá.</p>
   <div class="sum"><b>En este navegador</b>${sumHTML(sm)}</div>
   ${molMap()}
   <h3 style="font-size:24px;margin-top:22px">Exportar historial</h3>
