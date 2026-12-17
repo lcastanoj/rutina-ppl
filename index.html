@@ -235,7 +235,7 @@ const DAYS=[
  {id:'pushA',k:'Fuerza',n:'Push A',d:'Mié',f:'Pecho',fp:'Pectoral (máquina Hammer y poleas)',fs:'Tríceps, sobre todo la cabeza larga · deltoides lateral',fx:'Día de pecho: máquina Hammer pesada y poleas, donde mejor lo notas. Puedes apretar cerca del fallo sin spotter.'},
  {id:'legsB',k:'Reps',n:'Legs B',d:'Jue',f:'Glúteo · femoral',fp:'Glúteo mayor e isquiotibiales',fs:'Cuádriceps (prensa con pies altos y zancadas) · glúteo medio · dorsal (jalón extra)',fx:'Día dominante de cadera, pero sin bisagras cargadas: hip thrust y curl femoral sustituyen al peso muerto rumano.'},
  {id:'pullB',k:'Reps',n:'Pull B',d:'Vie',f:'Espalda media',fp:'Espalda media (romboides, trapecio medio) y dorsal',fs:'Bíceps cabeza corta · deltoides posterior',fx:'Día de grosor: dominadas y remos horizontales; el dorsal sigue trabajando, pero con más tirón horizontal que el Pull A.'},
- {id:'pushB',k:'Reps',n:'Push B',d:'Sáb',f:'Pecho · hombro',fp:'Pectoral completo en poleas y deltoides',fs:'Tríceps · braquial (curl martillo extra)',fx:'Pecho en poleas en tres ángulos (de arriba abajo, medio y de abajo arriba): tensión constante, ideal para el día de reps. Más volumen de deltoides lateral.'}];
+ {id:'pushB',k:'Reps',n:'Push B',d:'Sáb',f:'Pecho · hombro',fp:'Pectoral completo en poleas y deltoides',fs:'Tríceps · bíceps (curl concentrado extra)',fx:'Pecho en poleas en tres ángulos (de arriba abajo, medio y de abajo arriba): tensión constante, ideal para el día de reps. Más volumen de deltoides lateral.'}];
 const dayName=id=>(DAYS.find(d=>d.id===id)||{}).n||id;
 const WEEKS=[null,
  {t:'Calibración',rir:'3',rirI:'3',add:0,txt:'Semana para encontrar tus pesos de fuerza (días A) y de reps (días B). La primera serie de cada ejercicio es de prueba: al marcarla, dile a la app cuántas reps te quedaban y te dirá si subir, mantener o bajar. RIR 3 en todo, nada cerca del fallo.'},
@@ -279,7 +279,7 @@ pullA:[
  E('la3','Remo unilateral en polea baja',3,'8–10/lado',120,{},'Sentado o de rodillas. Tronco quieto: no te inclines hacia delante para estirar más (eso es flexión lumbar).',['Remo unilateral con mancuerna apoyado en banco','Mano y rodilla en el banco, columna neutra.']),
  E('la4','Pullover en polea alta',3,'8–12',90,{i:1},'Brazos casi rectos, ligera inclinación fija de cadera, abdomen firme. Lleva la barra hasta los muslos.',['Pullover con mancuerna en banco','Cadera baja, costillas abajo; no arquees.']),
  E('la5','Face pull en polea',3,'10–12',75,{i:1},'Tira hacia la frente separando la cuerda; codos altos.',['Pájaros con mancuernas pecho apoyado en banco inclinado','Ligero y lento.']),
- E('la6','Curl inclinado con mancuernas',3,'6–10',90,{p:1,i:1},'Banco a 45–60°, hombros atrás, sin adelantar el codo.',['Curl bayesiano en polea baja (de espaldas)','Mismo estiramiento del bíceps.']),
+ E('la6','Curl alterno de pie con supinación',3,'6–10',90,{p:1,i:1},'De pie con una mancuerna en cada mano. Empieza con agarre neutro (palmas mirando al cuerpo) y, al subir, gira la muñeca hasta que la palma mire hacia ti (supino). Codo pegado al costado y quieto, baja en 2–3 s girando de vuelta a neutro. Sin balanceo: si tienes que echar el tronco atrás, arqueas la lumbar; baja el peso. Alterna brazos y anota las reps de cada lado.',['Curl en polea baja de frente (barra recta o Z)','De pie de frente a la polea, codos pegados al cuerpo; mismo rango.']),
  E('la7','Curl martillo',3,'8–10',75,{i:1},'Sin balanceo; si tienes que mover el tronco, baja el peso.',['Curl con cuerda en polea','Agarre neutro.']),
  E('la8','Curl inverso con barra Z',2,'10–12',60,{i:1},'Agarre prono (palmas abajo), codos pegados y sin balanceo. Sube controlado y baja en 2 s.',['Curl inverso en polea baja con barra recta','Mismo agarre y tempo.']),
  ...coreBack('a').slice(0,2)],
@@ -297,7 +297,7 @@ pushB:[
  E('pb4','Cruce en polea de abajo arriba',3,'15–20',60,{i:1},'Poleas abajo. Pecho alto, sube las manos hacia delante y arriba hasta juntarlas a la altura del mentón.',['Aperturas inclinadas con mancuernas','Banco a 30°.']),
  E('pb5','Elevaciones laterales en polea',3,'15–20',60,{i:1},'Unilateral, cable por detrás del cuerpo.',['Laterales con mancuernas, sentado','Sentado elimina el impulso.']),
  E('pb6c','Extensión de tríceps en copa con cuerda (polea)',3,'12–15',60,{i:1},'De espaldas a la polea, con la cuerda detrás de la cabeza. Pie adelantado, costillas abajo y glúteo apretado: si para subir la lumbar se arquea, hazlo sentado en un banco con respaldo o de rodillas. Codos apuntando al frente y quietos; extiende hasta estirar los brazos separando las puntas de la cuerda y baja hasta notar el estiramiento.',['Extensión a una mano con mancuerna, sentado con respaldo','Espalda apoyada todo el set.']),
- E('pb7','Curl martillo en polea con cuerda (extra bíceps)',3,'12–15',60,{p:1,i:1},'Frecuencia extra de bíceps/braquial. Codos quietos.',['Curl martillo con mancuernas','Alterno o simultáneo.'])],
+ E('pbcc','Curl concentrado (extra bíceps)',3,'12–15',60,{p:1,i:1},'Sentado en un banco, piernas abiertas. Inclínate desde la cadera con la espalda recta (no la redondees) y apoya la otra mano en la rodilla para sostener el tronco. Codo apoyado en la cara interna del muslo; sube sin mover el codo, aprieta 1 s arriba y baja en 2–3 s. Anota las reps de cada brazo.',['Curl en banco predicador a una mano','Mancuerna, axila apoyada en el banco; mismo rango.'])],
 pullB:[
  E('lb1','Dominadas agarre neutro',3,'8–12',105,{p:1},'Cuelga activo, sin balanceo ni kipping. Si no llegas a 6 reps, usa asistencia.',['Jalón agarre neutro estrecho','Pecho alto, sin balanceo.']),
  E('lb2','Remo unilateral con mancuerna apoyado en banco',3,'10–15/lado',75,{p:1},'Mano y rodilla en el banco, columna neutra. Tira hacia la cadera.',['Remo unilateral en máquina con apoyo de pecho','Pecho pegado al apoyo.']),
@@ -305,7 +305,7 @@ pullB:[
  E('lb4','Jalón unilateral de rodillas en polea alta',3,'12–15/lado',60,{i:1},'Codo hacia la cadera, estira arriba sin girar el tronco.',['Jalón con agarre en V','Mismo rango.']),
  E('lb5','Pájaros en máquina (pec deck invertido)',3,'15–20',60,{i:1},'Brazos casi rectos, abre hasta la línea de los hombros.',['Pájaros con mancuernas pecho apoyado en banco inclinado','Ligero y lento.']),
  E('lb6','Curl en banco predicador',3,'12–15',60,{p:1,i:1},'Barra Z o máquina; bajada lenta hasta casi extender.',['Curl predicador con mancuerna sobre banco inclinado','A una mano.']),
- E('lb7','Curl bayesiano en polea baja',3,'15–20',60,{i:1},'De espaldas a la polea, brazo detrás del cuerpo.',['Curl alterno con mancuernas sentado','Supina al subir.']),
+ E('lb7h','Curl de bíceps en polea alta a una mano',3,'15–20',60,{i:1},'Polea a la altura del hombro o algo más alta, de lado a ella. Brazo estirado hacia la polea, casi a la altura del hombro. Flexiona llevando la mano hacia la cabeza, con el codo quieto en el aire, y aprieta 1 s arriba. Tronco quieto, sin girar. Anota las reps de cada brazo.',['Curl en polea baja de frente a una mano','De frente a la polea, codo pegado al cuerpo; mismo rango.']),
  E('lb8','Curl de muñeca + extensión de muñeca (superserie)',3,'15–20 c/u',60,{i:1},'Arrodíllate frente a un banco plano con el tronco recto y los antebrazos apoyados; solo se mueve la muñeca. Primero palmas arriba, sin descanso palmas abajo, y luego descansa.',['Curl y extensión de muñeca en polea baja','De pie, codos pegados al cuerpo; mismo orden y reps.'])],
 legsB:[
  E('lh1m','Hip thrust en máquina',3,'12–15',90,{},'Espalda alta apoyada en el respaldo, mentón metido y costillas abajo. Extiende la cadera, no la lumbar, y aguanta 1 s arriba.',['Patada de glúteo en polea','Polea baja con tobillera. Agárrate a la máquina con el tronco algo inclinado hacia delante y el abdomen firme. Lleva la pierna hacia atrás solo hasta que la cadera quede estirada: si para subir más tienes que arquear la lumbar, te pasaste. Pausa de 1 s arriba. Si no hay tobillera, usa la máquina de patada de glúteo.','12–15/pierna']),
@@ -320,10 +320,10 @@ legsB:[
 };
 
 const MUS={pa1h:['Pectoral','Tríceps, deltoides anterior'],pa2h:['Pectoral superior','Deltoides anterior, tríceps'],pa3:['Deltoides anterior','Tríceps, deltoides lateral'],pa4m:['Pectoral',''],pa5:['Deltoides lateral',''],pa6:['Tríceps (cabeza lateral)',''],pa7:['Tríceps (cabeza larga)',''],
-la1:['Dorsal ancho','Bíceps, redondo mayor'],la2:['Espalda media (romboides, trapecio medio)','Dorsal, deltoides posterior'],la3:['Dorsal ancho','Espalda media, bíceps'],la4:['Dorsal ancho','Redondo mayor, tríceps (cabeza larga)'],la5:['Deltoides posterior','Trapecio medio, manguito rotador'],la6:['Bíceps (cabeza larga)','Braquial'],la7:['Braquial y braquiorradial','Bíceps'],
+la1:['Dorsal ancho','Bíceps, redondo mayor'],la2:['Espalda media (romboides, trapecio medio)','Dorsal, deltoides posterior'],la3:['Dorsal ancho','Espalda media, bíceps'],la4:['Dorsal ancho','Redondo mayor, tríceps (cabeza larga)'],la5:['Deltoides posterior','Trapecio medio, manguito rotador'],la6:['Bíceps','Braquial, braquiorradial'],la7:['Braquial y braquiorradial','Bíceps'],
 lg1:['Cuádriceps','Glúteo'],lg2:['Cuádriceps','Glúteo, aductores'],lg3:['Cuádriceps y glúteo','Aductores'],lg4:['Cuádriceps',''],lg5:['Isquiotibiales',''],lg6:['Gemelos','Sóleo'],lgdb:['Core anterior (transverso, recto abdominal)','Flexores de cadera'],lgcu:['Recto abdominal','Oblicuos'],lgpa:['Oblicuos (antirrotación)','Transverso abdominal'],
-pbx1:['Pectoral (porción inferior y media)','Deltoides anterior'],pbx2:['Pectoral (porción media)',''],pb3:['Deltoides anterior','Tríceps, deltoides lateral'],pb4:['Pectoral superior',''],pb5:['Deltoides lateral',''],pb6c:['Tríceps (cabeza larga)',''],pb7:['Braquial y braquiorradial','Bíceps'],
-lb1:['Dorsal ancho','Bíceps, braquial, espalda media'],lb2:['Dorsal ancho','Espalda media, bíceps'],lb3:['Espalda media (romboides, trapecio medio)','Dorsal, bíceps'],lb4:['Dorsal ancho',''],lb5:['Deltoides posterior','Trapecio medio'],lb6:['Bíceps (cabeza corta)','Braquial'],lb7:['Bíceps (cabeza larga)',''],
+pbx1:['Pectoral (porción inferior y media)','Deltoides anterior'],pbx2:['Pectoral (porción media)',''],pb3:['Deltoides anterior','Tríceps, deltoides lateral'],pb4:['Pectoral superior',''],pb5:['Deltoides lateral',''],pb6c:['Tríceps (cabeza larga)',''],pbcc:['Bíceps','Braquial'],
+lb1:['Dorsal ancho','Bíceps, braquial, espalda media'],lb2:['Dorsal ancho','Espalda media, bíceps'],lb3:['Espalda media (romboides, trapecio medio)','Dorsal, bíceps'],lb4:['Dorsal ancho',''],lb5:['Deltoides posterior','Trapecio medio'],lb6:['Bíceps (cabeza corta)','Braquial'],lb7h:['Bíceps (cabeza corta)','Braquial'],
 lh1m:['Glúteo mayor','Isquiotibiales'],lh2:['Isquiotibiales','Gemelos'],lh3:['Glúteo y cuádriceps','Isquiotibiales, aductores'],lh4b:['Cuádriceps y glúteo','Isquiotibiales, aductores'],lh5:['Glúteo medio',''],lh6:['Sóleo','Gemelos'],lh7c:['Dorsal ancho','Redondo mayor, bíceps'],lhpt:['Glúteo e isquiotibiales','Erectores espinales (isométrico)'],lhsc:['Cuadrado lumbar y oblicuos','Agarre, trapecio'],lhpf:['Core anterior','Glúteo'],
 la8:['Braquiorradial y extensores del antebrazo','Braquial'],lb8:['Flexores y extensores del antebrazo','Agarre'],lhdb:['Core anterior (transverso, recto abdominal)','Flexores de cadera'],lhgb:['Glúteo mayor','Isquiotibiales, core'],
 cdla:['Cardio (intervalos)','Gasto calórico, capacidad aeróbica'],cdpa:['Cardio (zona 2)','Gasto calórico, recuperación'],cdpb:['Cardio (zona 2)','Gasto calórico, recuperación'],cdlb:['Cardio (intervalos)','Gasto calórico, capacidad aeróbica'],
@@ -365,19 +365,19 @@ function stations(ex){const k=keyOf(ex);return(S.eq&&S.eq[k])||[]}
 function gymNow(){const l=cur();if(l&&'g'in l)return qn(l.g);return qn(S.lastGym)}
 const qOf=()=>gymNow();
 /* Mismo ejercicio en días distintos: comparten historial */
-const UNI=new Set(['la3','lb2','lb4','lg3','pb5']),UNIA=new Set(['la3','pa5','pa7','pb6c','lb2','lb6','lh1m','lh6','lg3']);
+const UNI=new Set(['lb7h','pbcc','la6','la3','lb2','lb4','lg3','pb5']),UNIA=new Set(['lb7h','pbcc','la3','pa5','pa7','pb6c','lb2','lb6','lh1m','lh6','lg3']);
 for(const d in EX)for(const ex of EX[d]){if(UNI.has(ex.id))ex.u=1;if(UNIA.has(ex.id)&&ex.alt)ex.alt.u=1}
 const LT={assist:{t:'Asistencia',u:'kg ayuda',h:'Anota los kg de ayuda de la máquina. Menos ayuda = más difícil: bajar este número es progresar.'},plates:{t:'Discos',u:'kg/lado',h:'Anota los kg de discos que pones en cada lado, sin contar el peso de la máquina o la palanca.'},stack:{t:'Placas',u:'placa',h:'Anota el número o los kg que marca el stack de placas.'},db:{t:'Mancuernas',u:'kg c/u',h:'Anota el peso de cada mancuerna.'},bar:{t:'Barra',u:'kg total',h:'Anota el total con la barra incluida.'}};
 function guessLT(n){n=n.toLowerCase();if(/sin peso|dominadas|bird|plancha|dead bug|puente|superman|cardio|hiit|caminata|banda/.test(n))return null;if(/mancuerna/.test(n))return'db';if(/hammer|hack|prensa|péndulo|belt|hip thrust en máquina/.test(n))return'plates';if(/smith|barra/.test(n))return'bar';if(/polea|máquina|jalón|pec deck|extensión de cuádriceps|curl femoral|abducción|gemelos/.test(n))return'stack';return null}
 function exNm(ex){return isAlt(ex)?ex.alt.n:ex.n}
 function ltKey(ex){return(gymNow()||'-')+'|'+liftOf(S.d,keyOf(ex))}
-function loadType(ex){if(ex.core||ex.cardio)return null;const k=ltKey(ex);if(S.lt&&k in S.lt)return S.lt[k];const dk=keyOf(ex);if(dk==='pa3'||dk==='la7')return'db';if(dk==='lb1'||dk==='la1~a')return'assist';return guessLT(exNm(ex))}
+function loadType(ex){if(ex.core||ex.cardio)return null;const k=ltKey(ex);if(S.lt&&k in S.lt)return S.lt[k];const dk=keyOf(ex);if(dk==='pa3'||dk==='la7'||dk==='la6'||dk==='pbcc'||dk==='pbcc~a')return'db';if(dk==='lb1'||dk==='la1~a')return'assist';return guessLT(exNm(ex))}
 const LIFT={'pa3':'hombro-db','pb3~a':'hombro-db','pb3':'hombro-maq','pa3~a':'hombro-maq',
  'la7':'martillo-db','pb7~a':'martillo-db','pb7':'martillo-cuerda','la7~a':'martillo-cuerda',
  'la1':'jalon-neutro','lh7c~a':'jalon-neutro','lb1~a':'jalon-neutro','la4':'pullover-polea','lh7~a':'pullover-polea',
  'pa1h':'hammer-plano','pa4m':'pecdeck','pbx2~a':'pecdeck','pa2h~a':'incl-db',
  'lg5~a':'femoral-fitball','lh2~a':'femoral-fitball','la5~a':'pajaros-db','lb5~a':'pajaros-db',
- 'la6~a':'curl-bayes','lb7':'curl-bayes',
+ 'la6':'curl-alt-db','lb7~a':'curl-alt-db','pbcc~a':'pred-uni','lb6~a':'pred-uni',
  'la3~a':'remo-uni-db','lb2':'remo-uni-db','la2~a':'remo-pecho-db','lb3~a':'remo-pecho-db',
  'lh1m~a':'patada-polea','pa5~a':'lat-polea','pb5':'lat-polea','pa5':'lat-db','pb5~a':'lat-db','pa7':'copa-polea','pb6c':'copa-polea','pa7~a':'copa-db','pb6c~a':'copa-db','lb4~a':'jalon-neutro',
  'cdpa':'cardio-z2','cdpb':'cardio-z2','cdpa~a':'caminata','cdpb~a':'caminata','cdla':'hiit','cdlb':'hiit','cdla~a':'hiit-alt','cdlb~a':'hiit-alt'};
@@ -532,7 +532,7 @@ function computeNx(ex,sp,sets){const ty=loadType(ex),done=sets.slice(0,sp.sets).
   if(below.length&&lastOnly)return{w,dir:0,fat:1,txt:big?`Las primeras series salieron en rango, así que el peso es el correcto: repite <b>${f1(w)}</b>. La última cayó bastante; la próxima vez descansa un poco más antes de ella o deja 1–2 reps de margen en las primeras`:`La última cayó un poco por fatiga, es normal. Repite <b>${f1(w)}</b> y busca ${lo}–${hi} en todas`};
   if(below.length&&(firstLow||below.length>=2||done.length===1)){const c=downFor(ex,w,ty);return c&&{w:c.w,dir:c.min?0:-1,txt:c.txt}}
   const allTop=done.length>=sp.sets&&done.every(x=>repsOf(sp,x)>=hi);
-  if(allTop&&!(lastS.x!=null&&lastS.x<tlo)){const c=calcLoad(w,ty,1);return c&&{w:c.w,dir:1,txt:c.txt}}
+  if(allTop){const c=calcLoad(w,ty,1),fl=lastS.x!=null&&lastS.x<tlo;return c&&{w:c.w,dir:1,txt:c.txt+(fl?'. Como llegaste al fallo, con el peso nuevo deja 1–2 reps de margen':'')}}
   return{w,dir:0,txt:`Mantén <b>${f1(w)}</b> y suma reps hasta ${hi}`}}
 function saveNx(ex,sp){const e=entry(ex),nx=computeNx(ex,sp,e.s);if(nx)e.nx={w:nx.w,dir:nx.dir};else delete e.nx}
 function evalBox(ex,sp,xi,i,st,pv,s){
@@ -648,7 +648,7 @@ function isoFinish(complete){
 /* ---------- ACCIONES ---------- */
 function nextInfo(xi,i){
   const list=EX[S.d],order=[...list.keys()].filter(k=>!spec(list[k],S.w).hidden).sort((a,b)=>rk(list[a])-rk(list[b])||a-b);
-  const fmtSet=(ex,k)=>{const sp=spec(ex,S.w),pv=prev(ex),p=pv&&pv.s[k]||{},ss=setsOf(S.w,S.d,ex),st=ss[k]||{},b=k>0&&ss[k-1]||{};const w=st.w||p.w||b.w,r=(st.r||p.r||b.r)+(sp.uni&&(st.r2||p.r2||b.r2)?'/'+(st.r2||p.r2||b.r2):'');return(w?w+(sp.cardio?' min':' kg'):'')+(!sp.iso&&r?(w?' × ':'')+r:'')};
+  const fmtSet=(ex,k)=>{const sp=spec(ex,S.w),pv=prev(ex),p=pv&&pv.s[k]||{},ss=setsOf(S.w,S.d,ex),st=ss[k]||{},b=k>0&&ss[k-1]||{};const w=st.w||p.w||b.w,r=(st.r||p.r||b.r)+(sp.uni&&(st.r2||p.r2||b.r2)?'/'+(st.r2||p.r2||b.r2):'');const ut=loadType(ex);return(w?w+(sp.cardio?' min':' '+(ut?LT[ut].u:'kg')):'')+(!sp.iso&&r?(w?' × ':'')+r:'')};
   const ex=list[xi],sp=spec(ex,S.w),s=setsOf(S.w,S.d,ex),k=[...Array(sp.sets).keys()].find(j=>!(s[j]&&s[j].d));
   if(k!=null){const f=fmtSet(ex,k);return`Luego: serie ${k+1}/${sp.sets}${f?' · '+f:''}`}
   for(const o of order){const e=list[o],p2=spec(e,S.w),s2=setsOf(S.w,S.d,e),k2=[...Array(p2.sets).keys()].find(j=>!(s2[j]&&s2[j].d));if(k2!=null){const f=fmtSet(e,k2);return`Siguiente ejercicio: ${isAlt(e)?e.alt.n:p2.name}${f?' · '+f:''}`}}
@@ -753,7 +753,7 @@ let PENDING=null;
 function renderData(){
   const sm=summarize(S);
   $('#v-data').innerHTML=`<h2 style="font-size:32px;margin-top:20px">Tus datos</h2>
-  <p class="note">Versión de la app: <b>43</b> · Se guardan solo en este navegador. Para pasarlos a otro dispositivo, exporta aquí e importa allá.</p>
+  <p class="note">Versión de la app: <b>46</b> · Se guardan solo en este navegador. Para pasarlos a otro dispositivo, exporta aquí e importa allá.</p>
   <div class="sum"><b>En este navegador</b>${sumHTML(sm)}</div>
   ${molMap()}
   <h3 style="font-size:24px;margin-top:22px">Exportar historial</h3>
